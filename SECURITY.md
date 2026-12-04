@@ -38,7 +38,7 @@ A segurança e a privacidade (*Privacy by Design*) são pilares fundamentais do 
 - **Trava Anti-Envio (`DANGEROUS_SUBMIT`):** o executor de ações do Corretor Visual bloqueia programaticamente cliques em botões de envio final (`Enviar candidatura`, `Finalizar inscrição`, `Submit application`) — validado continuamente por teste integrado.
 - **Resiliência a Contexto Invalidado (`safeSendMessage`):** encapsulamento obrigatório validado por guardrail estático para evitar exceções não tratadas ao recarregar a extensão.
 - **Sanitização de Release (Chrome Web Store):** o script `scripts/package-cws.ps1` remove seeds pessoais, bloqueia `file://*/*` no manifesto de loja e executa varredura automática anti-PII antes de gerar o `.zip`.
-- **Análise Contínua:** GitHub Actions **CI** (38 verificações estáticas, unitárias e integradas em Chrome Headless), **CodeQL SAST** (`javascript-typescript`) e **Dependabot**.
+- **Análise Contínua:** GitHub Actions **CI** (38 verificações estáticas, unitárias e integradas em Chrome Headless), **SAST Guardrails** (varredura contra `eval`, scripts remotos, segredos hardcoded e travas de segurança), **CodeQL** (ativado automaticamente em repositórios públicos / GHAS) e **Dependabot**.
 
 ---
 
@@ -61,4 +61,4 @@ Please **do not open a public Issue** for undisclosed vulnerabilities. Report pr
 - **XSS Mitigation:** All DOM-scraped values and LLM outputs are escaped via `escapeHtml()` before rendering in the Side Panel.
 - **Credential Isolation:** BYOK API keys stay strictly inside `chrome.storage.local`, are invoked only from the background Service Worker, and are automatically stripped from exported backups.
 - **Anti-Submit Safety Lock (`DANGEROUS_SUBMIT`):** Automatically blocks clicks on final application submit buttons (continuously verified by integration tests).
-- **Automated DevSecOps:** GitHub Actions CI (38 static, unit, and real-Chrome integration checks), CodeQL SAST (`javascript-typescript`), Dependabot, and automated PII sanitization in `scripts/package-cws.ps1`.
+- **Automated DevSecOps:** GitHub Actions CI (38 static, unit, and real-Chrome integration checks), **SAST Guardrails** (blocks `eval`, remote scripts, and hardcoded secrets), CodeQL (auto-enabled on public repos / GHAS), Dependabot, and automated PII sanitization in `scripts/package-cws.ps1`.

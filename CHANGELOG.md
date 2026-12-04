@@ -8,6 +8,14 @@ Todas as mudanças relevantes do **JobCopilot** são documentadas neste arquivo 
 
 ## 🇧🇷 Português
 
+### [1.0.1] — 2026-12-04
+
+#### Corrigido & Melhorado
+- **Redator (`Puxar da Aba`):** corrigido bug de cache que reutilizava dados de uma aba anterior (ex.: Gmail) ao trocar de aba sem re-escanear; agora `Puxar da Aba` sempre lê a aba ativa em tempo real e o cache é invalidado automaticamente ao trocar de aba (`chrome.tabs.onActivated` / `onUpdated`).
+- **Extrator Inteligente de Vaga (`extractJobContext`):**
+  - Extração estruturada de **Título da Vaga**, **Nome da Empresa** (limpando notas como `4.2★`) e **Descrição Limpa** priorizando `JSON-LD (schema.org/JobPosting)`, seletores específicos de portais (Glassdoor, LinkedIn, Indeed, Gupy, etc.) e curadoria semântica que descarta menus, cabeçalhos e barras laterais (*"Mais vagas como esta"*).
+- **Testes Integrados (`40` verificações totais):** adicionados testes de regressão simulando Glassdoor com barra lateral e `JSON-LD JobPosting`.
+
 ### [1.0.0] — 2026-12-04 (Release Ready & Chrome Web Store)
 
 #### Adicionado
@@ -54,6 +62,13 @@ Todas as mudanças relevantes do **JobCopilot** são documentadas neste arquivo 
 ---
 
 ## 🇺🇸 English
+
+### [1.0.1] — 2026-12-04
+
+#### Fixed & Improved
+- **Custom Writer (`Pull from Tab`):** fixed stale tab-cache bug that could import text from a previously viewed tab; now always re-scans the active tab and clears cache automatically on tab switches (`chrome.tabs.onActivated` / `onUpdated`).
+- **Smart Job Extractor (`extractJobContext`):** extracts clean **Job Title**, **Company Name** (stripping ratings like `4.2★`), and **Clean Job Description** using `JSON-LD (JobPosting)`, portal-specific selectors (Glassdoor, LinkedIn, Indeed, etc.), and semantic block scoring that strips headers, menus, and *"More jobs like this"* sidebars.
+- **Integration Tests (`40` total checks):** added regression tests for Glassdoor sidebar filtering and `JSON-LD JobPosting` extraction.
 
 ### [1.0.0] — 2026-12-04 (Release Ready & Chrome Web Store)
 

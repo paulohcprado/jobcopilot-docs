@@ -1,0 +1,19 @@
+name: Sugerir Funcionalidade / Feature Request
+description: Proponha uma melhoria, novo portal ou integração no JobCopilot.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Qual dor ou necessidade isso resolve?
+      placeholder: Explique o cenário de uso.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Solução sugerida
+      placeholder: Descreva como você imagina o recurso funcionando.
+    validations:
+      required: true

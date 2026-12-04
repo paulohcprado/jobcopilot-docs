@@ -1,0 +1,74 @@
+# 📝 Changelog
+
+Todas as mudanças relevantes do **JobCopilot** são documentadas neste arquivo seguindo o padrão [Keep a Changelog](https://keepachangelog.com/) e [Versionamento Semântico](https://semver.org/).
+
+[🇧🇷 Português](#-português) | [🇺🇸 English](#-english)
+
+---
+
+## 🇧🇷 Português
+
+### [1.0.0] — 2026-12-04 (Release Ready & Chrome Web Store)
+
+#### Adicionado
+- **✍️ Aba `Redator` (Estúdio de Respostas & Curadoria Sob Medida):**
+  - Importação em 1 clique do título e descrição da vaga aberta na aba atual (`Puxar da Aba`).
+  - Pedidos específicos livres + atalhos de foco (`+ Liderança`, `+ Indústrias`, `+ PMO & ROI`, `+ Transf. Digital & IA`, `+ Agilidade`, `+ Segurança & Cloud`).
+  - **Avaliação estratégica da IA:** exibe `Match %`, estratégia aplicada, experiências selecionadas e pontos de atenção/gaps honestos.
+  - **Regras rígidas anti-IA e zero bajulação:** proíbe clichês artificiais e puxa-saquismo, exigindo conexão objetiva entre requisitos da vaga e experiências reais do JSON.
+  - **Controle dinâmico de caracteres durante o refinamento:** limite a partir de 20 caracteres, contador ao vivo, botões `-100` / `+100`, `-30% Mais curto`, `+30% Mais detalhado` e `Mais direto / menos IA`, além de copiar e salvar direto no JSON.
+- **👁️ Aba `Corretor` (Agente Multimodal com Print + DOM + Ações):**
+  - Captura automática de print da aba (`chrome.tabs.captureVisibleTab`) ou colagem manual (`Ctrl+V`) / anexo de imagem.
+  - Coleta inteligente de botões, campos, modais abertos, contexto de cards e erros em vermelho no DOM (ex.: Sólides/Gupy).
+  - Execução segura passo a passo (`Executar Ações` e `Executar e Continuar`) com trava `DANGEROUS_SUBMIT` contra envio automático de candidatura.
+- **🤖 Multi-Provedor de IA + Descoberta Dinâmica + Provedor Personalizado:**
+  - Suporte a **Heurístico Offline**, **Google Gemini**, **OpenAI**, **Anthropic Claude**, **Groq**, **DeepSeek**, **OpenRouter**, **Mistral AI**, **xAI (Grok)**, **Perplexity**, **Ollama Local** e **Outro / Provedor Personalizado (compatível OpenAI)**.
+  - Descoberta automática de modelos ativos via `/models` (modos *Rápido / Free Tier*, *Máxima Qualidade* e *Manual*) com **fallback automático anti-quebra** em HTTP `404`/`429`/`503` e cooldown por modelo.
+- **🎨 Aparência & Acessibilidade no Topo:**
+  - Seletor de tema (**Padrão do sistema / Escuro / Claro**) com reação em tempo real ao tema do SO.
+  - Controle independente de tamanho das letras (**`A-` / `100%` / `A+`**, de `85%` a `150%`) usando escala `rem` sem alterar o zoom da aba do Chrome.
+- **💾 Backup Local Completo (Importar / Exportar `.json`):**
+  - Exporta e restaura perfil JSON, padrões de sites gravados, histórico e preferências visuais em um único arquivo, omitindo a API Key por segurança.
+- **🧪 Política de Testes Unitários e Integrados (`38` verificações) & DevSecOps:**
+  - [TESTING_POLICY.md](./TESTING_POLICY.md) + runner automatizado [tests/run-tests.ps1](./tests/run-tests.ps1) rodando 5 guardrails estáticos + 33 testes unitários e integrados em Google Chrome Headless real.
+  - Governança GitHub completa: CI (`ci.yml`), **CodeQL** (`codeql.yml`), Dependabot, Issue Forms, PR Template, `PRIVACY.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`.
+- **🛒 Prontidão para Chrome Web Store:**
+  - Guia completo [CHROME_WEB_STORE.md](./CHROME_WEB_STORE.md) e script sanitizado [scripts/package-cws.ps1](./scripts/package-cws.ps1) (remove PII pessoal e `file://*/*` antes de empacotar o `.zip`).
+
+#### Corrigido
+- **Indeed (`Extension context invalidated`):** encapsulado `chrome.runtime.sendMessage` em `safeSendMessage()` com limpeza automática de listeners órfãos ao recarregar a extensão.
+- **Sólides (`experiences.about` e `language is not defined`):** corrigida variável de idioma na curadoria IA e prioridade semântica de campos `about`/`resumo`.
+- **Gemini HTTP 404 / 429:** substituído modelo fixo por descoberta dinâmica via API com fallback entre famílias de modelos e cooldown de cota.
+- **PowerShell 5.1 encoding:** normalizado `tests/run-tests.ps1` para ASCII puro evitando erro de parser em Windows PT-BR.
+
+---
+
+### [0.1.0] — 2026-12-02 (MVP Inicial)
+
+#### Adicionado
+- Estrutura inicial Manifest V3 com Side Panel em 5 abas (`Vaga`, `Banco JSON`, `PDFs`, `Sites`, `IA & Config`).
+- Banco JSON estruturado com categorias `perfil_profissional`, `experiencias`, `graduacao`, `cursos_livres`, `certificacoes`, `voluntariado`, `preferencias_vaga` e `respostas_aprendidas`.
+- Playbooks nativos para Gupy, LinkedIn, Indeed, Glassdoor, Catho, InfoJobs, Vagas.com, Sólides, InHire, Workday, Greenhouse e Lever + gravador universal de padrões.
+- Cofre local de PDFs em `IndexedDB` com injeção automática via `DataTransfer` e simulador offline (`test-page/simulador-vagas.html`).
+
+---
+
+## 🇺🇸 English
+
+### [1.0.0] — 2026-12-04 (Release Ready & Chrome Web Store)
+
+#### Added
+- **✍️ Custom AI Writer Tab (`Redator`):** 1-click job import from active tab, strategic match & gap evaluation, strict anti-AI-slop / zero-sycophancy prompting, live character counter, and interactive length refinement (`-100`, `+100`, `-30%`, `+30%`).
+- **👁️ Multimodal Visual Troubleshooter (`Corretor`):** Automatic visible-tab screenshot or `Ctrl+V` paste + interactive DOM/error snapshot + step-by-step action executor with `DANGEROUS_SUBMIT` safety lock.
+- **🤖 Multi-Provider AI + Custom OpenAI-Compatible Provider:** Offline Heuristic, Gemini, OpenAI, Claude, Groq, DeepSeek, OpenRouter, Mistral, xAI, Perplexity, local Ollama, and Custom OpenAI-compatible endpoints with dynamic `/models` discovery and `404`/`429`/`503` self-healing fallback.
+- **🎨 Top Appearance Bar:** System Default / Dark / Light theme selector + independent `A-` / `100%` / `A+` (`85%`–`150%`) font scaling.
+- **💾 Full Local JSON Backup (Import / Export):** Exports/restores profile, learned playbooks, history, and UI preferences while stripping API keys.
+- **🧪 Automated Testing Policy (38 Checks) & DevSecOps:** Static contract guardrails + 33 unit & real-DOM integration tests in Headless Chrome (`tests/run-tests.ps1`), GitHub Actions CI, CodeQL SAST, Dependabot, bilingual governance docs, and sanitized Chrome Web Store packaging (`scripts/package-cws.ps1` + `CHROME_WEB_STORE.md`).
+
+#### Fixed
+- `Extension context invalidated` crash on Indeed after extension reload (`safeSendMessage`).
+- Sólides semantic mapping for `experiences.about` and `language` reference bug.
+- Deprecated Gemini model HTTP `404` and free-tier `429` quota errors via dynamic model discovery and cooldown fallback.
+
+### [0.1.0] — 2026-12-02 (Initial MVP)
+- Initial Chrome Manifest V3 Side Panel extension, living JSON profile database, 12+ native job portal playbooks, IndexedDB PDF vault with `DataTransfer` upload, and offline simulator.

@@ -8,6 +8,13 @@ Todas as mudanças relevantes do **JobCopilot** são documentadas neste arquivo 
 
 ## 🇧🇷 Português
 
+### [1.0.2] — 2026-12-04
+
+#### Melhorado
+- **Redator IA — Modelo Padrão Executivo (`Apresentação + Tópicos por Requisito`):**
+  - Padronizada a estrutura de saída do **Redator IA**: saudação curta + **introdução objetiva de apresentação profissional** (1 parágrafo) + **tópicos (`• Requisito/Tema: ...`)** conectando diretamente cada requisito da vaga às experiências reais do JSON + fechamento breve (*"Obrigado!"*), mantendo proibição estrita de bajulação e clichês de IA.
+  - Seletor **Estilo / Tom de Voz** atualizado com opções dedicadas (*Apresentação + Tópicos por Requisito (Padrão)*, *Tópicos Técnicos*, *LinkedIn/Curto* e *Texto Corrido Sóbrio*).
+
 ### [1.0.1] — 2026-12-04
 
 #### Corrigido & Melhorado
@@ -62,6 +69,12 @@ Todas as mudanças relevantes do **JobCopilot** são documentadas neste arquivo 
 ---
 
 ## 🇺🇸 English
+
+### [1.0.2] — 2026-12-04
+
+#### Improved
+- **Custom AI Writer — Executive Standard Format (`Intro + Requirement-Mapped Bullets`):**
+  - Standardized default output structure: brief greeting + objective professional introduction paragraph + `• [Requirement/Topic]: ...` bullets directly tying each job requirement to real JSON experience + brief sign-off, while preserving strict anti-AI-slop and zero-sycophancy rules.
 
 ### [1.0.1] — 2026-12-04
 

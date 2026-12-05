@@ -4,7 +4,7 @@
 [![Privacy by Design](https://img.shields.io/badge/Culture-Privacy%20by%20Design-00C853)](./PRIVACY.md)
 [![Security Policy](https://img.shields.io/badge/Security-SECURITY.md-1E88E5)](./SECURITY.md)
 [![Testing Policy](https://img.shields.io/badge/Tests-40%20Automated%20Checks-10B981)](./TESTING_POLICY.md)
-[![Version](https://img.shields.io/badge/Version-v1.0.1-6366F1)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-v1.0.2-6366F1)](./CHANGELOG.md)
 
 [🇧🇷 Português](#-português) | [🇺🇸 English](#-english) | [🔒 Política de Privacidade / Privacy Policy](./PRIVACY.md) | [🛡️ Segurança / Security](./SECURITY.md) | [🧪 Política de Testes](./TESTING_POLICY.md) | [📝 Changelog](./CHANGELOG.md) | [💬 Suporte / Issues](https://github.com/paulohcprado/jobcopilot-docs/issues)
 

@@ -8,6 +8,17 @@ Todas as mudanças relevantes do **JobCopilot** são documentadas neste arquivo 
 
 ## 🇧🇷 Português
 
+### [1.1.0] — 2026-12-07
+
+#### Adicionado
+- **🔐 Controle de Acesso por Chave Temporária (`ECDSA P-256`) & Painel Admin (Senha Mestre):**
+  - **Tela de Bloqueio (`Gatekeeper`):** a extensão só desbloqueia ao inserir uma chave de acesso assinada (`JC1-...`) dentro da validade, com enforcement também no `service-worker.js` para bloquear chamadas de IA sem licença ativa.
+  - **Criptografia Assimétrica 100% Offline (Web Crypto nativa):** chaves assinadas com `ECDSA P-256 / SHA-256`; apenas a chave pública (verificação) e o cofre cifrado da chave privada (`AES-256-GCM` + `PBKDF2-HMAC-SHA256`, 310.000 iterações) ficam na extensão — impossível forjar chaves sem a Senha Mestre.
+  - **Proteção Anti-Retrocesso de Relógio (*Clock Rollback Guard*):** impede burlar a expiração atrasando o relógio do sistema.
+  - **Painel Admin dentro da própria Extensão:** desbloqueado em memória RAM via **Senha Mestre**, permite emitir chaves de **7, 15, 30, 90, 365 dias, Vitalício (VIP) ou prazo livre em dias**, copiar chave ou mensagem pronta para WhatsApp/E-mail, ativar acesso vitalício local e consultar histórico das chaves emitidas.
+  - **Script Local Seguro (`scripts/set-master-password.ps1`):** gera um par ECDSA P-256 exclusivo com entrada mascarada (`AsSecureString`) e guardrail no `scripts/package-cws.ps1` bloqueando publicação na loja com chave temporária de teste.
+  - **Suíte de Testes (`47` verificações):** 7 novos testes unitários de criptografia, expiração, adulteração e rollback de relógio em `tests/unit/license.test.js`.
+
 ### [1.0.2] — 2026-12-04
 
 #### Melhorado
@@ -69,6 +80,16 @@ Todas as mudanças relevantes do **JobCopilot** são documentadas neste arquivo 
 ---
 
 ## 🇺🇸 English
+
+### [1.1.0] — 2026-12-07
+
+#### Added
+- **🔐 Time-Limited Access Key Licensing (`ECDSA P-256`) & In-Extension Admin Panel (Master Password):**
+  - **Access Gatekeeper:** locks the extension UI and background Service Worker AI endpoints until a valid, non-expired `JC1-...` access key is activated.
+  - **100% Offline Asymmetric Cryptography:** keys signed with `ECDSA P-256 / SHA-256`; private signing key protected inside an `AES-256-GCM` + `PBKDF2-HMAC-SHA256` (310,000 iterations) vault unlocked strictly in RAM via Master Password.
+  - **Clock Rollback Guard:** detects system clock rollbacks attempting to bypass key expiration.
+  - **In-Extension Admin Key Generator:** quick durations (`7`, `15`, `30`, `90`, `365` days, Lifetime VIP, or custom days), one-click copy key / ready-to-send invite message, and local issued-key log.
+  - **Secure Local Master Password Setup (`scripts/set-master-password.ps1`)** + CWS packager guardrail blocking accidental store uploads with temporary test keys.
 
 ### [1.0.2] — 2026-12-04
 

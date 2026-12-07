@@ -14,7 +14,10 @@ O **JobCopilot** foi arquitetado desde a primeira linha sob os princípios de **
 - **100% Local no seu navegador:**
   - `chrome.storage.local`: perfil JSON categorizado, padrões de sites gravados (*Playbooks*), histórico local de preenchimentos, preferências de aparência (tema e tamanho da fonte) e configurações do provedor de IA escolhido por você.
   - `IndexedDB` (`JobCopilotVaultDB`): arquivos PDF do seu Cofre de Currículos.
-- **Zero backend próprio e zero telemetria:** o JobCopilot não possui servidores proprietários, não coleta analytics, não usa cookies de rastreamento, não cria conta de usuário e não vende nem compartilha dados com terceiros.
+- **Zero telemetria e zero coleta de dados de carreira:** o JobCopilot não coleta analytics, não usa cookies de rastreamento, não vende nem compartilha dados com terceiros.
+- **Validação de Chave de Acesso (Licenciamento Híbrido):**
+  - **Chaves Offline (`JC1-...`):** validadas 100% localmente via criptografia assimétrica `ECDSA P-256`, sem nenhuma chamada de rede.
+  - **Chaves Online (`JC2-...`):** enviam exclusivamente o **código da chave** e um **UUID aleatório anônimo do navegador** ao servidor oficial de licenciamento (Cloudflare Workers + D1) para checar validade, revogação e limite de dispositivos. **Nenhum currículo, PDF, vaga, texto ou API Key de IA jamais é enviado ao servidor de licenças.**
 
 ### 2. Como os provedores de IA são acionados (Modelo BYOK)
 - **Modo Heurístico Offline (padrão):** nenhuma informação sai da sua máquina.
@@ -51,7 +54,10 @@ O **JobCopilot** foi arquitetado desde a primeira linha sob os princípios de **
 
 ### 1. Data Storage & Zero Telemetry
 - **100% Local Storage:** All structured resume JSON data, learned site playbooks, application history, UI preferences, and AI provider settings live exclusively in `chrome.storage.local`. Uploaded PDF resumes live locally in browser `IndexedDB`.
-- **No Proprietary Backend:** JobCopilot operates no external backend servers, collects zero analytics or telemetry, requires no account registration, and never sells or transfers user data to third parties.
+- **Zero Telemetry & Zero Career Data Collection:** JobCopilot collects zero analytics or tracking cookies and never sells or shares user data.
+- **Access Key Licensing (Hybrid Mode):**
+  - **Offline Keys (`JC1-...`):** verified 100% locally using `ECDSA P-256` with zero network requests.
+  - **Online Keys (`JC2-...`):** send solely the **access key code** and a **random anonymous browser UUID** to the official license verification server (Cloudflare Workers + D1) to check validity, revocation, and device limits. **No resume, PDF, job posting, prompt, or AI API key is ever transmitted to the license server.**
 
 ### 2. AI Processing (BYOK & Local-First)
 - **Offline Heuristic Mode (Default):** Zero network calls; everything runs locally inside Chrome.

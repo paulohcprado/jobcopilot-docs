@@ -3,8 +3,8 @@
 [![Platform](https://img.shields.io/badge/Platform-Chrome%20Extension%20(MV3)-4285F4?logo=googlechrome&logoColor=white)](https://paulohcprado.github.io/jobcopilot-docs/)
 [![Privacy by Design](https://img.shields.io/badge/Culture-Privacy%20by%20Design-00C853)](./PRIVACY.md)
 [![Security Policy](https://img.shields.io/badge/Security-SECURITY.md-1E88E5)](./SECURITY.md)
-[![Testing Policy](https://img.shields.io/badge/Tests-55%20Automated%20Checks-10B981)](./TESTING_POLICY.md)
-[![Version](https://img.shields.io/badge/Version-v1.3.0-6366F1)](./CHANGELOG.md)
+[![Testing Policy](https://img.shields.io/badge/Tests-58%20Automated%20Checks-10B981)](./TESTING_POLICY.md)
+[![Version](https://img.shields.io/badge/Version-v2.0.0-6366F1)](./CHANGELOG.md)
 
 [🇧🇷 Português](#-português) | [🇺🇸 English](#-english) | [🔒 Política de Privacidade / Privacy Policy](./PRIVACY.md) | [🛡️ Segurança / Security](./SECURITY.md) | [🧪 Política de Testes](./TESTING_POLICY.md) | [📝 Changelog](./CHANGELOG.md) | [💬 Suporte / Issues](https://github.com/paulohcprado/jobcopilot-docs/issues)
 
@@ -22,7 +22,7 @@ O **JobCopilot** nasceu da dor real de profissionais experientes — muitos com 
 
 A proposta do **JobCopilot** é ser um **copiloto 100% local-first** no painel lateral do Chrome: seus dados ficam no seu navegador, a curadoria respeita os fatos reais do seu currículo e **você sempre tem a palavra final antes de enviar qualquer candidatura**.
 
-### ✨ Principais Funcionalidades (`v1.3.0`)
+### ✨ Principais Funcionalidades (`v2.0.0`)
 
 - **🎯 Curadoria Inteligente por Vaga:** analisa o anúncio aberto, detecta idioma (`PT`/`EN`), ranqueia suas experiências mais aderentes e destaca visualmente cada campo preenchido (**verde** = dado exato/padrão, **azul** = IA/curadoria, **laranja** = revisar).
 - **✍️ Redator IA Sob Medida (Anti-IA e Zero Bajulação):** responde perguntas específicas seguindo suas diretrizes, com avaliação honesta (`Match %` e gaps), regras contra clichês artificiais e controle dinâmico de caracteres no refinamento (`-100`, `+100`, `-30%`, `+30%`).
@@ -37,7 +37,7 @@ A proposta do **JobCopilot** é ser um **copiloto 100% local-first** no painel l
 ### 📄 Documentos Oficiais
 - **[Política de Privacidade (*Privacy by Design*)](./PRIVACY.md)** — como seus dados são tratados 100% localmente e justificativa de cada permissão do Chrome.
 - **[Política de Segurança](./SECURITY.md)** — garantias arquiteturais, trava anti-envio e canal de divulgação responsável.
-- **[Política de Testes Unitários e Integrados](./TESTING_POLICY.md)** — pirâmide de testes (55 verificações automatizadas) e regra de regressão.
+- **[Política de Testes Unitários e Integrados](./TESTING_POLICY.md)** — pirâmide de testes (58 verificações automatizadas) e regra de regressão.
 - **[Histórico de Versões (Changelog)](./CHANGELOG.md)** — novidades e correções por versão.
 - **[Código de Conduta](./CODE_OF_CONDUCT.md)** e **[Suporte / Reportar Bug](https://github.com/paulohcprado/jobcopilot-docs/issues/new/choose)**.
 
@@ -53,5 +53,5 @@ This repository hosts the **official public documentation, Privacy Policy (*Priv
 - **[Privacy Policy (*Privacy by Design*)](./PRIVACY.md)** — 100% local storage, zero telemetry, BYOK model, and Chrome permission disclosures.
 - **[Security Policy](./SECURITY.md)** — architectural security guarantees, anti-auto-submit lock, and responsible vulnerability disclosure.
 - **[Testing Policy](./TESTING_POLICY.md)** — automated static, unit, and real-DOM Chrome integration test standards.
-- **[Changelog](./CHANGELOG.md)** — full release history (`v1.3.0`).
+- **[Changelog](./CHANGELOG.md)** — full release history (`v2.0.0`).
 - **[Support & Bug Reports](https://github.com/paulohcprado/jobcopilot-docs/issues/new/choose)**.

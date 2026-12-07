@@ -8,6 +8,19 @@ Todas as mudanças relevantes do **JobCopilot** são documentadas neste arquivo 
 
 ## 🇧🇷 Português
 
+### [2.0.0] — 2026-12-07 (Servidor Central de Licenças Cloudflare Workers + D1 & Modo Híbrido JC2)
+
+#### Adicionado
+- **☁️ Servidor Central de Licenças (`license-server/` — Cloudflare Workers + D1):**
+  - Arquitetura **serverless** gratuita na faixa inicial (até 100 mil validações/dia no plano Free da Cloudflare), sem precisar manter PC ligado nem instalar Node.js (`license-server/DEPLOY_CLOUDFLARE.md`).
+  - **Banco SQL D1 (`schema.sql`):** tabelas `issuers`, `licenses` e `activations` armazenando apenas metadados de licença e IDs anônimos de dispositivo (zero currículo/PDF/vaga).
+  - **Controle de Perfis (RBAC):** **Super Admin** vê em tempo real todas as chaves emitidas por toda a equipe, cria/desativa contas de **Consultoras de Carreira** em 1 clique (revogando a sessão ativa na hora), emite VIP, revoga/reativa/estende prazos (`+30d`), desvincula PCs (`Soltar PCs`) e exporta CSV; **Consultora** gera e gerencia apenas os próprios clientes.
+  - **Painel Web Embutido (`GET /`):** funciona no PC e no celular, com configuração inicial protegida (`BOOTSTRAP_SECRET`), senhas com hash `PBKDF2-HMAC-SHA256` e comparação em tempo constante (`timingSafeEqual`).
+- **🔌 Licenciamento Híbrido na Extensão (`extension/core/cloud-license.js`):**
+  - Suporte simultâneo a **chaves online (`JC2-XXXX-XXXX-XXXX-XXXX`)** — com revogação instantânea, limite configurável de dispositivos (ex.: 1 ou 2 PCs) e **tolerância offline de 24h** — e às **chaves offline assinadas (`JC1-...`)**.
+  - Enforced também no `service-worker.js` e configurável no Painel Admin da extensão (com atalho direto para abrir o Painel Web Central).
+- **🧪 Suíte de Testes (`58` verificações):** 3 novos testes ponta a ponta (`tests/unit/cloud-license.test.js`) executando o Worker real contra mock em memória de D1 (Bootstrap, RBAC Super Admin vs. Consultora, limite de PCs, revogação instantânea, desativação de sessão da consultora, CSV e tolerância offline de 24h).
+
 ### [1.3.0] — 2026-12-07 (Aba Ajuda com IA, Guia Passo a Passo & Auditoria de Emissor)
 
 #### Adicionado
@@ -104,6 +117,16 @@ Todas as mudanças relevantes do **JobCopilot** são documentadas neste arquivo 
 ---
 
 ## 🇺🇸 English
+
+### [2.0.0] — 2026-12-07 (Central License Server on Cloudflare Workers + D1 & Hybrid JC2 Mode)
+
+#### Added
+- **☁️ Central License Server (`license-server/` — Cloudflare Workers + D1):**
+  - Serverless, zero-dependency Cloudflare Worker + D1 SQLite database (`schema.sql`, `worker.js`, `wrangler.jsonc`, `DEPLOY_CLOUDFLARE.md`) with built-in dark-mode Web Admin Dashboard (`GET /`), PBKDF2-HMAC-SHA256 password hashing, constant-time secret verification, and structured JSON logging/observability.
+  - **Role-Based Access Control (RBAC):** **Super Admin** views all keys across every issuer in real time, creates/disables **Career Consultant** accounts (immediately invalidating active sessions), revokes/restores/extends keys, resets bound devices, and exports CSV; **Consultants** manage only their own clients.
+- **🔌 Hybrid Licensing in Chrome Extension (`extension/core/cloud-license.js`):**
+  - Supports both **online cloud keys (`JC2-XXXX-XXXX-XXXX-XXXX`)** with instant revocation, device limits, and a **24-hour offline grace period**, and **offline ECDSA P-256 keys (`JC1-...`)**, enforced in both Side Panel and Service Worker.
+- **🧪 Test Suite (`58` checks):** added end-to-end Worker + D1 mock + hybrid client tests in `tests/unit/cloud-license.test.js`.
 
 ### [1.3.0] — 2026-12-07 (AI Help Assistant, Step-by-Step Guide & Issuer Audit)
 

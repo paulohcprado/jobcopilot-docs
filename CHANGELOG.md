@@ -8,6 +8,18 @@ Todas as mudanças relevantes do **JobCopilot** são documentadas neste arquivo 
 
 ## 🇧🇷 Português
 
+### [1.2.0] — 2026-12-07 (Produto Comercial Universal)
+
+#### Adicionado & Melhorado
+- **🌍 Perfil Universal para Qualquer Profissão e Momento de Carreira:**
+  - Removido o campo específico `Anos Exp. Ágil` e todos os exemplos/chips presos a PMO/TI, tornando a extensão 100% comercializável para qualquer área (Engenharia, Saúde, Direito, Finanças, Marketing, Vendas, RH, Administrativo, Logística, Indústria, Educação, TI).
+  - **Estágio, Jovem Aprendiz & Trainee:** adicionados **Nível de Carreira**, **Tipo de Vaga/Contrato** (`Estágio`, `Trainee`, `Jovem Aprendiz`, `CLT`, `PJ`, `Freelancer`), **Turno Disponível**, **Bolsa-Auxílio**, **Status da Formação** (`Concluído`, `Cursando`, `Trancado`), **Semestre Atual**, **Previsão de Conclusão** e **Turno das Aulas**.
+  - **Formação Acadêmica Completa:** suporte a *Ensino Médio*, *Curso Técnico*, *Tecnólogo*, *Bacharelado*, *Licenciatura*, *Pós/Especialização*, *MBA*, *Mestrado* e *Doutorado*.
+  - **Experiências Inclusivas (1º emprego e transição):** suporte a *Emprego*, *Estágio*, *Trainee*, *Jovem Aprendiz*, *Projeto Acadêmico / Iniciação Científica / Empresa Jr.*, *Voluntariado* e *Freelancer*.
+  - **Certificações, Licenças & Conselhos Profissionais:** suporte a **OAB, CREA, CRM, COREN, CRC, CRP, CRA**, **Normas Regulamentadoras (NR-10, NR-35, CIPA)**, certificações financeiras (**CPA-10/20, CEA**), técnicas e idiomas + **CNH**, **PCD** e **Idiomas editáveis** direto na interface.
+  - **✨ Estruturador Automático de Currículo com IA (`Banco → JSON / IA`):** novos usuários colam o texto do próprio currículo (PDF/Word/LinkedIn) e a IA preenche e categoriza automaticamente todo o banco JSON em 1 clique.
+  - **Redator IA & Curadoria adaptativos:** chips universais e prompts que ajustam o tom automaticamente ao nível real do candidato (do estagiário ao executivo).
+
 ### [1.1.0] — 2026-12-07
 
 #### Adicionado
@@ -80,6 +92,14 @@ Todas as mudanças relevantes do **JobCopilot** são documentadas neste arquivo 
 ---
 
 ## 🇺🇸 English
+
+### [1.2.0] — 2026-12-07 (Universal Commercial Edition)
+
+#### Added & Improved
+- **🌍 Universal Profile for Every Profession & Career Stage:**
+  - Removed agile/PMO-specific fields and chips so JobCopilot works out-of-the-box for any profession and seniority (Internship, Apprentice, Trainee, Junior, Mid, Senior, Specialist, Management, Executive).
+  - **Internship & Trainee Support:** added Career Level, Contract Type, Shift Availability, Stipend/Salary, Education Status (`Completed`, `In Progress`), Current Semester, Expected Graduation, Class Shift, Academic Projects / Student Org / Volunteering experience types.
+  - **Universal Education, Licenses & Languages:** High School through PhD, professional council/license fields (Bar/Engineering/Medical/Accounting/Safety NRs), Driver's License (CNH), editable Languages UI, and **1-Click AI Resume-to-JSON Importer**.
 
 ### [1.1.0] — 2026-12-07
 

@@ -8,6 +8,11 @@ Todas as mudanças relevantes do **JobCopilot** são documentadas neste arquivo 
 
 ## 🇧🇷 Português
 
+### [2.0.2] — 2026-12-07
+
+#### Adicionado
+- **Barra Superior de Sessão e Licença (`#top-license-bar`):** exibe no topo fixo da extensão o **nome do usuário logado**, o selo de **dias restantes da licença** (ou `VIP`, mudando para alerta laranja nos últimos 3 dias) e o botão direto **Sair** (com confirmação segura preservando currículo e PDFs locais).
+
 ### [2.0.1] — 2026-12-07
 
 #### Corrigido & Configurado
@@ -124,6 +129,11 @@ Todas as mudanças relevantes do **JobCopilot** são documentadas neste arquivo 
 ---
 
 ## 🇺🇸 English
+
+### [2.0.2] — 2026-12-07
+
+#### Added
+- **Top Session & License Bar (`#top-license-bar`):** shows the **licensed user name**, **remaining license days badge** (or `VIP`, turning amber within 3 days of expiry), and a quick **Sign out (`Sair`)** button right in the sticky header (preserving local resume JSON and PDFs).
 
 ### [2.0.1] — 2026-12-07
 

@@ -8,6 +8,18 @@ Todas as mudanças relevantes do **JobCopilot** são documentadas neste arquivo 
 
 ## 🇧🇷 Português
 
+### [1.3.0] — 2026-12-07 (Aba Ajuda com IA, Guia Passo a Passo & Auditoria de Emissor)
+
+#### Adicionado
+- **❓ Nova Aba `Ajuda` (Guia Interativo + FAQ Offline + Assistente de Ajuda com IA):**
+  - **Passo a Passo em 4 Etapas:** guia visual de onboarding (*Estruturar currículo no Banco JSON* → *Salvar PDF no Cofre* → *Configurar IA ou Offline* → *Preencher vagas, redigir e corrigir*) com botões de atalho direto para abrir cada aba.
+  - **Assistente de Ajuda com IA (e Fallback Offline):** o usuário pode fazer perguntas livres sobre como usar ou configurar o JobCopilot e recebe respostas diretas usando a IA configurada (`RUN_HELP_ASSISTANT`) — inclusive com botão de atalho para a aba recomendada — ou resposta instantânea via busca local no FAQ quando estiver sem API Key.
+  - **FAQ Expansível 100% Offline:** 10 perguntas frequentes cobrindo chave gratuita do Google Gemini, importação automática de currículo, significado das cores, trava anti-envio (`DANGEROUS_SUBMIT`), Redator IA, Corretor Visual, estágio/trainee/conselhos, privacidade/backup, tema/zoom e renovação de licença.
+- **👥 Auditoria de Emissor e Consolidação de Chaves no Painel Admin:**
+  - Campo **`Emitido por`** (`iss`) assinado criptograficamente dentro da própria chave `JC1-...` (impossível de adulterar) e exibido no status da licença e no histórico de emissões.
+  - **Filtro por Emissor/Destinatário**, **Exportação CSV** (UTF-8 com BOM para abrir direto no Excel/Planilhas), **Exportação JSON** e **Mesclagem de JSON (`Mesclar JSON`)** para consolidar chaves emitidas pelo administrador principal e por consultores de carreira parceiros sem duplicatas.
+- **🧪 Suíte de Testes (`55` verificações):** 6 novos testes unitários cobrindo Guia/FAQ Offline (`tests/unit/help-kb.test.js`), assinatura de `iss` e consolidação/CSV de chaves (`tests/unit/license.test.js`).
+
 ### [1.2.0] — 2026-12-07 (Produto Comercial Universal)
 
 #### Adicionado & Melhorado
@@ -92,6 +104,18 @@ Todas as mudanças relevantes do **JobCopilot** são documentadas neste arquivo 
 ---
 
 ## 🇺🇸 English
+
+### [1.3.0] — 2026-12-07 (AI Help Assistant, Step-by-Step Guide & Issuer Audit)
+
+#### Added
+- **❓ New `Ajuda` (Help) Tab — Interactive Guide + Offline FAQ + Built-in AI Assistant:**
+  - **4-Step Interactive Getting Started Guide** with 1-click navigation buttons jumping straight to each tab.
+  - **Built-in AI Help Assistant (with Seamless Offline Fallback):** lets users ask free-form questions about how to configure or use JobCopilot, powered by the configured AI provider (`RUN_HELP_ASSISTANT`) with recommended-tab shortcuts, or instant local FAQ matching when offline.
+  - **Collapsible 100% Offline FAQ:** 10 curated questions covering free Gemini API setup, 1-click AI resume parsing, field colors, anti-auto-submit guard, Writer, Visual Troubleshooter, internships/professions, privacy/backup, appearance, and license renewal.
+- **👥 Issuer Audit & Multi-Issuer Key Consolidation in Admin Panel:**
+  - Cryptographically signed **`issuer` (`iss`)** claim embedded inside `JC1-...` license keys and displayed in license status and issuance logs.
+  - **Filter by Issuer/Recipient**, **CSV Export** (Excel-ready UTF-8 BOM), **JSON Export**, and **JSON Merge** to deduplicate and consolidate keys issued across the primary administrator and delegated career consultants.
+- **🧪 Test Suite (`55` checks):** 6 new unit tests covering Help KB/offline FAQ (`tests/unit/help-kb.test.js`) and issuer signing, CSV export, and log merging (`tests/unit/license.test.js`).
 
 ### [1.2.0] — 2026-12-07 (Universal Commercial Edition)
 

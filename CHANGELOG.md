@@ -8,6 +8,13 @@ Todas as mudanças relevantes do **JobCopilot** são documentadas neste arquivo 
 
 ## 🇧🇷 Português
 
+### [2.0.1] — 2026-12-07
+
+#### Corrigido & Configurado
+- **Painel Web do Servidor de Licenças (`license-server/worker.js`):** corrigido erro de escape de aspas nos botões inline da tabela substituindo por delegação de eventos (`data-*`), adicionado fallback visual de erro no carregamento e teste unitário de compilação do `<script>` (`59` verificações).
+- **Schema D1 (`license-server/schema.sql`):** removidos comentários `--` de topo para compatibilidade direta com colagem em linha única no Console D1 da Cloudflare.
+- **Extensão conectada ao Servidor Oficial:** `DEFAULT_LICENSE_SERVER_URL` configurado para o Worker oficial de licenciamento (`JC2`).
+
 ### [2.0.0] — 2026-12-07 (Servidor Central de Licenças Cloudflare Workers + D1 & Modo Híbrido JC2)
 
 #### Adicionado
@@ -117,6 +124,13 @@ Todas as mudanças relevantes do **JobCopilot** são documentadas neste arquivo 
 ---
 
 ## 🇺🇸 English
+
+### [2.0.1] — 2026-12-07
+
+#### Fixed & Configured
+- **Embedded Web Admin Panel (`license-server/worker.js`):** replaced inline `onclick` quote escaping with clean `data-*` event delegation, added visible error state fallback, and added a syntax-compilation regression test (`59` total checks).
+- **D1 Schema (`license-server/schema.sql`):** removed top `--` comments so single-line pasting into Cloudflare D1 Console executes cleanly.
+- **Default License Server URL:** configured the live Cloudflare Workers license endpoint as default in `license-server-config.js`.
 
 ### [2.0.0] — 2026-12-07 (Central License Server on Cloudflare Workers + D1 & Hybrid JC2 Mode)
 

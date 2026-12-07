@@ -3,8 +3,8 @@
 [![Platform](https://img.shields.io/badge/Platform-Chrome%20Extension%20(MV3)-4285F4?logo=googlechrome&logoColor=white)](https://paulohcprado.github.io/jobcopilot-docs/)
 [![Privacy by Design](https://img.shields.io/badge/Culture-Privacy%20by%20Design-00C853)](./PRIVACY.md)
 [![Security Policy](https://img.shields.io/badge/Security-SECURITY.md-1E88E5)](./SECURITY.md)
-[![Testing Policy](https://img.shields.io/badge/Tests-58%20Automated%20Checks-10B981)](./TESTING_POLICY.md)
-[![Version](https://img.shields.io/badge/Version-v2.0.0-6366F1)](./CHANGELOG.md)
+[![Testing Policy](https://img.shields.io/badge/Tests-59%20Automated%20Checks-10B981)](./TESTING_POLICY.md)
+[![Version](https://img.shields.io/badge/Version-v2.0.1-6366F1)](./CHANGELOG.md)
 
 [🇧🇷 Português](#-português) | [🇺🇸 English](#-english) | [🔒 Política de Privacidade / Privacy Policy](./PRIVACY.md) | [🛡️ Segurança / Security](./SECURITY.md) | [🧪 Política de Testes](./TESTING_POLICY.md) | [📝 Changelog](./CHANGELOG.md) | [💬 Suporte / Issues](https://github.com/paulohcprado/jobcopilot-docs/issues)
 
